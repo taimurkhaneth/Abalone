@@ -1,0 +1,9 @@
+data/
+outputs/
+model/abalone_ann.pt
+model/scaler.pkl
+task4_q1_ann.py
+task4_q2_experiments.py
+export_weights.py
+requirements-train.txt
+Dockerfile

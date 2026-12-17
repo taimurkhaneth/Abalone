@@ -1,10 +1,7 @@
 import json
 import os
 
-import joblib
 import numpy as np
-import torch
-import torch.nn as nn
 from flask import Flask, render_template, request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -13,15 +10,24 @@ app = Flask(__name__)
 meta = json.load(open(os.path.join(BASE, "model", "features.json")))
 FEATURES = meta["features"]
 SEX_CATEGORIES = meta["sex_categories"]
-scaler = joblib.load(os.path.join(BASE, "model", "scaler.pkl"))
+SCALER_MEAN = np.array(meta["scaler_mean"], dtype=np.float32)
+SCALER_SCALE = np.array(meta["scaler_scale"], dtype=np.float32)
 
-model = nn.Sequential(
-    nn.Linear(len(FEATURES), 64), nn.ReLU(),
-    nn.Linear(64, 32), nn.ReLU(),
-    nn.Linear(32, 1),
-)
-model.load_state_dict(torch.load(os.path.join(BASE, "model", "abalone_ann.pt")))
-model.eval()
+weights = np.load(os.path.join(BASE, "model", "abalone_ann_weights.npz"))
+W1, b1 = weights["W1"], weights["b1"]
+W2, b2 = weights["W2"], weights["b2"]
+W3, b3 = weights["W3"], weights["b3"]
+
+
+def relu(z):
+    return np.maximum(z, 0.0)
+
+
+def ann_forward(x):
+    h1 = relu(x @ W1.T + b1)
+    h2 = relu(h1 @ W2.T + b2)
+    return h2 @ W3.T + b3
+
 
 SCALE_FACTOR = 200.0
 
@@ -64,10 +70,10 @@ def validate(form):
 
 def predict_rings(values):
     x = np.array([[values[f] for f in FEATURES]], dtype=np.float32)
-    x = scaler.transform(x)
-    with torch.no_grad():
-        rings = model(torch.tensor(x, dtype=torch.float32)).item()
+    x = (x - SCALER_MEAN) / SCALER_SCALE
+    rings = float(ann_forward(x)[0, 0])
     return max(rings, 1.0)
+
 
 @app.route("/")
 def home():
