@@ -1,0 +1,10 @@
+Experiment,Activation,Loss,Optimizer,Test MSE,Test RMSE,Test MAE,Test R2
+A,relu,MSE,Adam,4.5906,2.1426,1.5206,0.5977
+A,tanh,MSE,Adam,4.5428,2.1314,1.4887,0.6019
+A,sigmoid,MSE,Adam,4.721,2.1728,1.5164,0.5863
+B,relu,MSE,Adam,4.5906,2.1426,1.5206,0.5977
+B,relu,MAE,Adam,4.9684,2.229,1.526,0.5646
+B,relu,Huber,Adam,4.9745,2.2304,1.507,0.564
+C,relu,MSE,SGD,4.615,2.1483,1.5699,0.5956
+C,relu,MSE,RMSprop,4.6164,2.1486,1.5678,0.5954
+C,relu,MSE,Adam,4.5906,2.1426,1.5206,0.5977

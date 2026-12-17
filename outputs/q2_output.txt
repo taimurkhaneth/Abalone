@@ -1,0 +1,29 @@
+
+A. Activation functions (loss=MSE, optimizer=Adam)
+  relu     MSE    Adam     -> MSE=4.5906  RMSE=2.1426  MAE=1.5206  R2=0.5977
+  tanh     MSE    Adam     -> MSE=4.5428  RMSE=2.1314  MAE=1.4887  R2=0.6019
+  sigmoid  MSE    Adam     -> MSE=4.7210  RMSE=2.1728  MAE=1.5164  R2=0.5863
+
+B. Loss functions (activation=ReLU, optimizer=Adam)
+  relu     MSE    Adam     -> MSE=4.5906  RMSE=2.1426  MAE=1.5206  R2=0.5977
+  relu     MAE    Adam     -> MSE=4.9684  RMSE=2.2290  MAE=1.5260  R2=0.5646
+  relu     Huber  Adam     -> MSE=4.9745  RMSE=2.2304  MAE=1.5070  R2=0.5640
+
+C. Optimizers (activation=ReLU, loss=MSE)
+  relu     MSE    SGD      -> MSE=4.6150  RMSE=2.1483  MAE=1.5699  R2=0.5956
+  relu     MSE    RMSprop  -> MSE=4.6164  RMSE=2.1486  MAE=1.5678  R2=0.5954
+  relu     MSE    Adam     -> MSE=4.5906  RMSE=2.1426  MAE=1.5206  R2=0.5977
+
+================ COMPARISON TABLE ================
+Experiment Activation  Loss Optimizer  Test MSE  Test RMSE  Test MAE  Test R2
+         A       relu   MSE      Adam    4.5906     2.1426    1.5206   0.5977
+         A       tanh   MSE      Adam    4.5428     2.1314    1.4887   0.6019
+         A    sigmoid   MSE      Adam    4.7210     2.1728    1.5164   0.5863
+         B       relu   MSE      Adam    4.5906     2.1426    1.5206   0.5977
+         B       relu   MAE      Adam    4.9684     2.2290    1.5260   0.5646
+         B       relu Huber      Adam    4.9745     2.2304    1.5070   0.5640
+         C       relu   MSE       SGD    4.6150     2.1483    1.5699   0.5956
+         C       relu   MSE   RMSprop    4.6164     2.1486    1.5678   0.5954
+         C       relu   MSE      Adam    4.5906     2.1426    1.5206   0.5977
+
+Best configuration: activation=tanh, loss=MSE, optimizer=Adam  (RMSE=2.1314, R2=0.6019)

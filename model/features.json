@@ -1,0 +1,19 @@
+{
+  "features": [
+    "Length",
+    "Diameter",
+    "Height",
+    "Whole_weight",
+    "Shucked_weight",
+    "Viscera_weight",
+    "Shell_weight",
+    "Sex_F",
+    "Sex_I",
+    "Sex_M"
+  ],
+  "sex_categories": [
+    "F",
+    "I",
+    "M"
+  ]
+}

@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+flask>=3.0
+gunicorn>=22.0
+torch>=2.2
+numpy>=1.26
+scikit-learn==1.9.0   # same version used to save scaler.pkl
+joblib>=1.3

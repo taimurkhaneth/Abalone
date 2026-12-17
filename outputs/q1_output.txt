@@ -1,0 +1,110 @@
+Shape of dataset : (4177, 9)
+
+Columns : ['Sex', 'Length', 'Diameter', 'Height', 'Whole_weight', 'Shucked_weight', 'Viscera_weight', 'Shell_weight', 'Rings']
+
+Data types :
+ Sex                object
+Length            float64
+Diameter          float64
+Height            float64
+Whole_weight      float64
+Shucked_weight    float64
+Viscera_weight    float64
+Shell_weight      float64
+Rings               int64
+dtype: object
+
+First 5 rows :
+   Sex  Length  Diameter  Height  Whole_weight  Shucked_weight  Viscera_weight  Shell_weight  Rings
+0   M   0.455     0.365   0.095        0.5140          0.2245          0.1010         0.150     15
+1   M   0.350     0.265   0.090        0.2255          0.0995          0.0485         0.070      7
+2   F   0.530     0.420   0.135        0.6770          0.2565          0.1415         0.210      9
+3   M   0.440     0.365   0.125        0.5160          0.2155          0.1140         0.155     10
+4   I   0.330     0.255   0.080        0.2050          0.0895          0.0395         0.055      7
+
+Statistical summary :
+          Length  Diameter    Height  Whole_weight  Shucked_weight  Viscera_weight  Shell_weight  \
+count  4177.000  4177.000  4177.000      4177.000        4177.000        4177.000      4177.000   
+mean      0.524     0.408     0.140         0.829           0.359           0.181         0.239   
+std       0.120     0.099     0.042         0.490           0.222           0.110         0.139   
+min       0.075     0.055     0.000         0.002           0.001           0.000         0.002   
+25%       0.450     0.350     0.115         0.442           0.186           0.094         0.130   
+50%       0.545     0.425     0.140         0.800           0.336           0.171         0.234   
+75%       0.615     0.480     0.165         1.153           0.502           0.253         0.329   
+max       0.815     0.650     1.130         2.826           1.488           0.760         1.005   
+
+          Rings  
+count  4177.000  
+mean      9.934  
+std       3.224  
+min       1.000  
+25%       8.000  
+50%       9.000  
+75%      11.000  
+max      29.000  
+
+Missing values per column :
+ Sex               0
+Length            0
+Diameter          0
+Height            0
+Whole_weight      0
+Shucked_weight    0
+Viscera_weight    0
+Shell_weight      0
+Rings             0
+dtype: int64
+Rows with Height = 0 : 2
+Shape after cleaning : (4175, 9)
+
+Input features (10) : ['Length', 'Diameter', 'Height', 'Whole_weight', 'Shucked_weight', 'Viscera_weight', 'Shell_weight', 'Sex_F', 'Sex_I', 'Sex_M']
+Target variable    : Rings
+
+Train size: 2839 | Validation size: 501 | Test size: 835
+
+================ MODEL SUMMARY ================
+Sequential(
+  (0): Linear(in_features=10, out_features=64, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=64, out_features=32, bias=True)
+  (3): ReLU()
+  (4): Linear(in_features=32, out_features=1, bias=True)
+)
+
+Layer                  Neurons      Params    
+Input layer            10           -         
+Hidden layer 1 (ReLU)  64           704       
+Hidden layer 2 (ReLU)  32           2080      
+Output layer (Linear)  1            33        
+Total trainable parameters: 2817
+
+================ TRAINING ================
+Epoch   1/100 - loss: 23.0858 - mae: 3.7981 - val_loss: 24.4147 - val_mae: 4.0172
+Epoch  10/100 - loss: 4.9228 - mae: 1.5720 - val_loss: 4.3135 - val_mae: 1.4318
+Epoch  20/100 - loss: 4.6058 - mae: 1.5907 - val_loss: 4.1680 - val_mae: 1.4601
+Epoch  30/100 - loss: 4.3478 - mae: 1.4858 - val_loss: 4.1852 - val_mae: 1.3957
+Epoch  40/100 - loss: 4.2544 - mae: 1.4591 - val_loss: 4.2348 - val_mae: 1.4041
+Epoch  50/100 - loss: 4.2038 - mae: 1.4608 - val_loss: 4.2434 - val_mae: 1.4102
+Epoch  60/100 - loss: 4.1501 - mae: 1.4567 - val_loss: 4.3286 - val_mae: 1.4287
+Epoch  70/100 - loss: 4.2536 - mae: 1.5198 - val_loss: 4.3965 - val_mae: 1.4940
+Epoch  80/100 - loss: 4.1170 - mae: 1.4586 - val_loss: 4.3537 - val_mae: 1.4360
+Epoch  90/100 - loss: 4.0886 - mae: 1.4566 - val_loss: 4.4894 - val_mae: 1.4803
+Epoch 100/100 - loss: 4.0758 - mae: 1.4574 - val_loss: 4.3035 - val_mae: 1.4314
+
+================ TEST RESULTS ================
+Test MSE  : 4.5906
+Test RMSE : 2.1426
+Test MAE  : 1.5206
+Test R2   : 0.5977
+
+Sample predictions (actual vs predicted):
+  actual = 15 rings   predicted = 13.51 rings  (age ~ 15.0 years)
+  actual = 7 rings   predicted = 8.56 rings  (age ~ 10.1 years)
+  actual = 11 rings   predicted = 7.34 rings  (age ~ 8.8 years)
+  actual = 11 rings   predicted = 10.21 rings  (age ~ 11.7 years)
+  actual = 9 rings   predicted = 10.05 rings  (age ~ 11.5 years)
+  actual = 9 rings   predicted = 8.82 rings  (age ~ 10.3 years)
+  actual = 11 rings   predicted = 11.13 rings  (age ~ 12.6 years)
+  actual = 8 rings   predicted = 8.84 rings  (age ~ 10.3 years)
+
+Model saved to model/abalone_ann.pt, scaler saved to model/scaler.pkl

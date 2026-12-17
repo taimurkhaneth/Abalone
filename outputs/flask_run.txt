@@ -1,0 +1,9 @@
+$ python app.py
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:7860
+Press CTRL+C to quit
+127.0.0.1 - - [18/Dec/2026 01:31:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 01:31:14] "POST /predict HTTP/1.1" 400 -

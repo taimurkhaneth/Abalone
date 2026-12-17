@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Abalone Age Predictor</h1>
+  <p>Prediction result</p>
+</header>
+<div class="container">
+  <div class="result">
+    <div>Predicted number of rings</div>
+    <div class="score">{{ rings }}</div>
+    <span class="badge high">Estimated age: {{ age }} years</span>
+  </div>
+  <h3>Input submitted</h3>
+  <table>
+    <tr><th>Feature</th><th>Value</th></tr>
+    <tr><td>Sex</td><td>{{ sex }}</td></tr>
+    {% for name, label, example, lo, hi in fields %}
+    <tr><td>{{ label }}</td><td>{{ inputs.get(name) }}</td></tr>
+    {% endfor %}
+  </table>
+  <a class="btn" href="/">&larr; Make another prediction</a>
+</div>
+<footer>AI Lab Task 5 · Flask + PyTorch ANN</footer>
+</body>
+</html>

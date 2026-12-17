@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abalone Age Predictor (ANN)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Abalone Age Predictor</h1>
+  <p>Artificial Neural Network trained on the UCI Abalone dataset</p>
+</header>
+<div class="container">
+  {% if errors %}
+  <div class="errors"><strong>Please fix the following:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  <p>Enter the physical measurements of an abalone and click <b>Predict</b>.
+     The ANN predicts the number of shell rings; age in years = rings + 1.5.</p>
+  <form action="/predict" method="post" novalidate>
+    <div class="grid">
+      <div>
+        <label for="sex">Sex</label>
+        <select name="sex" id="sex">
+          <option value="">-- select --</option>
+          {% for code, name in sexes.items() %}
+          <option value="{{ code }}" {% if form.get('sex')==code %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% for name, label, example, lo, hi in fields %}
+      <div>
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="text" name="{{ name }}" id="{{ name }}" value="{{ form.get(name, '') }}" placeholder="e.g. {{ example }}">
+        <div class="hint">Range: {{ lo }} – {{ hi }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit">Predict</button>
+  </form>
+</div>
+<footer>AI Lab Task 5 · Flask + PyTorch ANN</footer>
+</body>
+</html>
